@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's For Dinner</title>
+   <link rel="icon" href="image/images (5).jpg" type="image/png">
+
+  <link href="bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar bg-white shadow-sm py-2">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <div class="logo-circle"><span class="fa-solid fa-utensils"></span></div>
+        <div>
+          <div class="d-block brand-title">What's For Dinner</div>
+          <small class="d-block brand-sub">Your daily meal inspiration</small>
+        </div>
+      </a>
+      <div class="d-flex align-items-center gap-3 nav-icons">
+        <span class="fa-solid fa-bookmark"></span>
+        <span class="fa-solid fa-clock-rotate-left"></span>
+        <span class="fa-solid fa-gear"></span>
+        <img src="image/avatar-3.jpg" alt="avatar" class="avatar">
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-5">
+    <div class="card recipe-card border-0 shadow mx-auto">
+      <div class="row g-0">
+
+        <div class="col-lg-5 position-relative image-side">
+          <img id="recipeImg" src="" alt="recipe" class="recipe-img">
+
+          <div class="rating-badge">
+            <span class="fa-solid fa-star text-warning"></span>
+            <strong id="rating"></strong>
+            <small class="text-muted" id="reviews"></small>
+          </div>
+
+          <div class="info-box row text-center g-0">
+            <div class="col">
+              <span class="fa-solid fa-clock text-orange"></span>
+              <small class="d-block text-muted">Prep Time</small>
+              <strong id="prepTime"></strong>
+            </div>
+            <div class="col">
+              <span class="fa-solid fa-fire-burner text-danger"></span>
+              <small class="d-block text-muted">Cook Time</small>
+              <strong id="cookTime"></strong>
+            </div>
+            <div class="col">
+              <span class="fa-solid fa-users text-primary"></span>
+              <small class="d-block text-muted">Servings</small>
+              <strong id="servings"></strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7 p-4 p-md-5 d-flex flex-column">
+          <div class="mb-2">
+            <div class="badge badge-level" id="level"></div>
+            <div class="badge badge-cuisine" id="cuisine"></div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <h1 class="recipe-title" id="recipeName"></h1>
+              <p class="text-muted" id="recipeDesc"></p>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-icon"><span class="fa-solid fa-bookmark"></span></button>
+              <button class="btn btn-icon"><span class="fa-solid fa-share-nodes"></span></button>
+            </div>
+          </div>
+
+          <div class="alert prep-alert d-none" id="prepAlert">
+            <span class="fa-solid fa-triangle-exclamation me-2"></span>
+            <div>
+              <strong class="d-block">Extended Preparation Time</strong>
+              <small>This recipe requires more than 45 minutes to prepare. Plan accordingly!</small>
+            </div>
+          </div>
+
+          <ul class="nav nav-tabs recipe-tabs mb-3" role="tablist">
+            <li class="nav-item">
+              <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#ingredients">
+                <span class="fa-solid fa-list-ul me-1"></span> Ingredients
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#instructions">
+                <span class="fa-solid fa-book-open me-1"></span> Instructions
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#nutrition">
+                <span class="fa-solid fa-chart-pie me-1"></span> Nutrition
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tips">
+                <span class="fa-solid fa-lightbulb me-1"></span> Chef's Tips
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content tab-box">
+            <div class="tab-pane fade show active" id="ingredients">
+              <ul class="list-unstyled numbered-list" id="ingredientsList"></ul>
+            </div>
+            <div class="tab-pane fade" id="instructions">
+              <ul class="list-unstyled steps-list" id="instructionsList"></ul>
+            </div>
+            <div class="tab-pane fade" id="nutrition">
+              <div class="row g-3" id="nutritionList"></div>
+            </div>
+            <div class="tab-pane fade" id="tips">
+              <ul class="list-unstyled tips-list" id="tipsList"></ul>
+            </div>
+          </div>
+
+          <hr class="my-4">
+          <div>
+            <button class="btn btn-random" id="randomBtn">
+              <span class="fa-solid fa-rotate me-1"></span> Try Another Recipe
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="bootstrap.bundle.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
